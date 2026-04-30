@@ -1,0 +1,1232 @@
+ * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(145deg, #fef3e6 0%, #ffded5 100%);
+            font-family: 'Segoe UI', 'Quicksand', 'Poppins', system-ui, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .page {
+            max-width: 1300px;
+            width: 100%;
+            background: rgba(255, 248, 240, 0.85);
+            backdrop-filter: blur(3px);
+            border-radius: 70px;
+            box-shadow: 0 25px 45px rgba(100, 55, 40, 0.2);
+            padding: 30px 25px;
+            transition: all 0.3s ease;
+        }
+
+        .intro-page {
+            text-align: center;
+        }
+
+        .character-duo {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin: 20px 0;
+            min-height: 220px;
+        }
+
+        .character-card {
+            background: #fff4ec;
+            border-radius: 60px;
+            padding: 15px 25px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+        }
+
+        .avatar {
+            width: 260px;
+            height: 280px;
+            object-fit: contain;
+            filter: drop-shadow(4px 8px 12px rgba(0,0,0,0.1));
+        }
+
+        .hidden-character {
+            opacity: 0;
+            transform: scale(0.8);
+            pointer-events: none;
+            transition: opacity 0.5s ease, transform 0.5s ease;
+        }
+
+        .visible-character {
+            opacity: 1;
+            transform: scale(1);
+            pointer-events: auto;
+        }
+
+        .story-bubble {
+            background: #fae1cf;
+            border-radius: 48px;
+            padding: 20px 28px;
+            margin: 25px auto;
+            max-width: 700px;
+            font-size: 1.2rem;
+            font-weight: 500;
+            color: #4b2a1a;
+            border: 2px solid #ffbc8c;
+            cursor: pointer;
+            transition: 0.2s;
+            box-shadow: 0 6px 0 #d49464;
+        }
+
+        .story-bubble:active {
+            transform: translateY(2px);
+            box-shadow: 0 2px 0 #d49464;
+        }
+
+        .skip-intro {
+            background: #e6c6b2;
+            border: none;
+            padding: 8px 25px;
+            border-radius: 60px;
+            font-weight: bold;
+            margin-top: 10px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 0.9rem;
+        }
+
+        h1 {
+            font-family: 'Fredoka One', cursive;
+            font-size: 2.8rem;
+            background: linear-gradient(135deg, #cc6b4a, #aa4e6e);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 10px;
+        }
+
+        .mood-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            margin: 30px 0 15px;
+        }
+
+        .mood-btn {
+            background: #ffe1cf;
+            border: none;
+            font-size: 1.2rem;
+            font-weight: bold;
+            padding: 12px 22px;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: 0.15s;
+            font-family: inherit;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+        }
+
+        .mood-btn:hover {
+            background: #ffc9ae;
+            transform: scale(0.96);
+        }
+
+        .mood-page {
+            display: none;
+        }
+
+        .back-home {
+            background: #e6c6b2;
+            border: none;
+            padding: 8px 18px;
+            border-radius: 40px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            cursor: pointer;
+            display: inline-flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .mission-today {
+            background: #ffe4d5;
+            border-radius: 55px;
+            padding: 25px;
+            margin: 20px 0;
+            text-align: center;
+            box-shadow: 0 6px 14px rgba(0,0,0,0.05);
+        }
+
+        .mission-card {
+            background: white;
+            border-radius: 50px;
+            padding: 30px 20px;
+            margin-top: 15px;
+        }
+
+        .mission-title {
+            font-size: 2rem;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: #9b4b2c;
+        }
+
+        .mission-desc {
+            font-size: 1.2rem;
+            color: #6b4a38;
+        }
+
+        .next-hint-mission {
+            margin-top: 12px;
+            font-size: 0.85rem;
+            font-style: italic;
+        }
+
+        .games-room {
+            margin-top: 40px;
+            background: #fff3eb;
+            border-radius: 55px;
+            padding: 25px;
+            border: 2px solid #ffcfb0;
+        }
+
+        .games-title {
+            font-size: 1.8rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+
+        .game-containers {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: center;
+        }
+
+        .game-box {
+            background: #fffaf5;
+            border-radius: 48px;
+            flex: 1;
+            min-width: 280px;
+            padding: 20px;
+            box-shadow: 0 8px 18px rgba(0,0,0,0.05);
+        }
+
+        canvas {
+            background: #fef3e6;
+            border-radius: 28px;
+            box-shadow: inset 0 0 0 2px #ffd0b5, 0 4px 12px rgba(0,0,0,0.05);
+            cursor: crosshair;
+            width: 100%;
+            height: auto;
+            background-color: #fff7f0;
+        }
+
+        .whiteboard-tools {
+            display: flex;
+            gap: 12px;
+            margin-top: 12px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .whiteboard-tools button {
+            background: #ffd9c4;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 40px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .puzzle-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin: 15px 0;
+        }
+
+        .puzzle-tile {
+            background: #ffe1cf;
+            border-radius: 20px;
+            aspect-ratio: 1 / 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.05s linear;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        }
+
+        .puzzle-tile.empty {
+            background: #eedbcb;
+        }
+
+        .reset-game {
+            margin-top: 12px;
+            background: #ffbd91;
+            width: 100%;
+            padding: 10px;
+            border-radius: 40px;
+            font-weight: bold;
+            border: none;
+            cursor: pointer;
+        }
+
+        .sync-status {
+            background: #e9d9cd;
+            border-radius: 40px;
+            padding: 5px 12px;
+            font-size: 0.7rem;
+            display: inline-block;
+            margin-bottom: 15px;
+        }
+
+        footer {
+            text-align: center;
+            font-size: 0.7rem;
+            margin-top: 25px;
+            color: #bc8868;
+        }
+        /* Add these new styles to your existing CSS */
+
+/* Game Tabs */
+.game-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 15px;
+    justify-content: center;
+}
+
+.game-tab {
+    background: #ffd9c4;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 30px;
+    font-weight: bold;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 0.75rem;
+    transition: 0.1s;
+}
+
+.game-tab.active {
+    background: #ffaa77;
+    color: white;
+}
+
+.game-tab:active {
+    transform: scale(0.95);
+}
+
+.game-panel {
+    background: #fffaf5;
+    border-radius: 28px;
+    padding: 16px;
+    margin-top: 5px;
+    min-height: 350px;
+}
+
+/* Would You Rather Game */
+.question-box {
+    background: #fff0e5;
+    padding: 20px;
+    border-radius: 28px;
+    margin: 10px 0;
+    text-align: center;
+    font-size: 1.1rem;
+    font-weight: 500;
+}
+
+.game-btn {
+    background: #ffd9c4;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 40px;
+    font-weight: bold;
+    cursor: pointer;
+    font-family: inherit;
+    margin-top: 10px;
+    width: 100%;
+}
+
+/* Tic-Tac-Toe */
+.ttt-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    max-width: 280px;
+    margin: 15px auto;
+}
+
+.ttt-cell {
+    background: #ffe1cf;
+    aspect-ratio: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.5rem;
+    font-weight: bold;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: 0.05s;
+}
+
+.ttt-cell:active {
+    transform: scale(0.95);
+}
+
+.ttt-status {
+    text-align: center;
+    margin: 12px 0;
+    font-weight: bold;
+}
+
+/* Memory Match Game */
+.memory-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    max-width: 320px;
+    margin: 15px auto;
+}
+
+.memory-card {
+    background: #ffe1cf;
+    aspect-ratio: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+    border-radius: 16px;
+    cursor: pointer;
+    transition: 0.1s;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.memory-card.matched {
+    background: #c8e6c9;
+    cursor: default;
+    opacity: 0.7;
+}
+
+.memory-card:active {
+    transform: scale(0.95);
+}
+
+/* Responsive adjustments */
+@media (max-width: 480px) {
+    .game-tab {
+        padding: 6px 12px;
+        font-size: 0.7rem;
+    }
+    
+    .ttt-cell {
+        font-size: 1.8rem;
+    }
+    
+    .memory-card {
+        font-size: 1.3rem;
+    }
+    
+    .question-box {
+        font-size: 0.95rem;
+        padding: 15px;
+    }
+}
+
+.bonus-gift-btn {
+    background: linear-gradient(135deg, #ffd89b, #c7e9fb);
+    border: none;
+    padding: 15px 25px;
+    border-radius: 60px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #9b4b2c;
+    cursor: pointer;
+    width: 100%;
+    animation: pulse 1.5s infinite;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+/* Gift Modal Page */
+.gift-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.9);
+    z-index: 20000;
+    overflow-y: auto;
+    padding: 20px;
+}
+
+.gift-content {
+    max-width: 500px;
+    margin: 50px auto;
+    background: linear-gradient(135deg, #fff5ee, #ffe4d5);
+    border-radius: 50px;
+    padding: 30px;
+    text-align: center;
+    animation: giftPop 0.5s ease-out;
+}
+
+/* Balloon Game - PNG balloon without circle background */
+.balloon-container {
+    position: relative;
+    min-height: 450px;
+    margin: 20px 0;
+    overflow: hidden;
+    background: linear-gradient(to bottom, #87ceeb, #e0f7fa);
+    border-radius: 30px;
+    cursor: pointer;
+}
+
+.flying-balloon {
+    position: absolute;
+    cursor: pointer;
+    z-index: 10;
+    transition: transform 0.05s;
+}
+
+.flying-balloon:active {
+    transform: scale(0.95);
+}
+
+.balloon-img {
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.timer-text {
+    font-size: 2rem;
+    font-weight: bold;
+    margin: 10px 0;
+    color: #cc6b4a;
+}
+
+/* Loved Mood - Falling Hearts & Kisses */
+.falling-heart, .falling-kiss {
+    position: fixed;
+    top: -50px;
+    font-size: 30px;
+    pointer-events: none;
+    z-index: 20001;
+    animation: fallDown 3s ease-in forwards;
+}
+
+@keyframes fallDown {
+    0% {
+        top: -50px;
+        opacity: 1;
+        transform: rotate(0deg);
+    }
+    100% {
+        top: 100vh;
+        opacity: 0;
+        transform: rotate(360deg);
+    }
+}
+
+/* Love Message Popup */
+.love-message-popup {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: linear-gradient(135deg, #ffd89b, #ffb6c1);
+    padding: 35px 40px;
+    border-radius: 70px;
+    z-index: 20002;
+    text-align: center;
+    animation: giftPop 0.5s ease-out;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+    border: 3px solid white;
+}
+
+.love-message-popup h2 {
+    color: #9b4b2c;
+    font-size: 2rem;
+    margin: 15px 0;
+    font-family: 'Fredoka One', cursive;
+}
+
+.love-message-popup p {
+    color: #6b4a38;
+    font-size: 1.2rem;
+    margin: 10px 0;
+}
+
+.love-message-popup button {
+    background: #ffb08c;
+    border: none;
+    padding: 10px 25px;
+    border-radius: 40px;
+    font-weight: bold;
+    margin-top: 15px;
+    cursor: pointer;
+    font-size: 1rem;
+}
+
+/* Close Button Styling */
+.closeGiftModal {
+    background: #ffb08c;
+    border: none;
+    padding: 12px 28px;
+    border-radius: 50px;
+    font-weight: bold;
+    margin-top: 20px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 1rem;
+    transition: 0.2s;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.closeGiftModal:hover {
+    background: #ff9a6e;
+    transform: scale(0.98);
+}
+
+/* Screenshot Preview */
+.screenshot-preview {
+    margin-top: 15px;
+    display: none;
+}
+
+.screenshot-preview p {
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.screenshot-preview img {
+    max-width: 100%;
+    border-radius: 20px;
+    border: 3px solid #ffb08c;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+/* Sad Mood Media */
+.sad-media {
+    margin: 20px 0;
+}
+
+.sad-media img {
+    max-width: 100%;
+    border-radius: 30px;
+    margin: 10px 0;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.sad-media audio {
+    width: 100%;
+    margin: 15px 0;
+}
+
+/* Breathing Animation Fix */
+@keyframes breatheExpand {
+    0% { transform: scale(1); background: #a8ede0; }
+    100% { transform: scale(1.4); background: #fed6e3; }
+}
+
+@keyframes breatheContract {
+    0% { transform: scale(1.4); background: #fed6e3; }
+    100% { transform: scale(1); background: #a8ede0; }
+}
+
+.breathing-animate {
+    animation: breatheExpand 4s ease-in-out forwards;
+}
+
+.breathing-contract {
+    animation: breatheContract 4s ease-in-out forwards;
+}
+
+        @media (max-width: 700px) {
+            .page { padding: 20px; }
+            .mission-title { font-size: 1.5rem; }
+        }
+        @media (max-width: 480px) {
+    .page {
+        padding: 12px;
+        border-radius: 25px;
+    }
+    
+    .character-card {
+        padding: 8px 12px;
+    }
+    
+    .avatar {
+        width: 85px;
+        height: 85px;
+    }
+    
+    h1 {
+        font-size: 1.6rem;
+    }
+    
+    .mission-title {
+        font-size: 1.1rem;
+    }
+    
+    .mission-desc {
+        font-size: 0.8rem;
+    }
+    
+    .game-box {
+        min-width: 100%;
+    }
+    
+    .mood-btn {
+        font-size: 0.8rem;
+        padding: 8px 12px;
+    }
+    
+    .story-bubble {
+        font-size: 0.85rem;
+        padding: 12px 14px;
+    }
+    
+    .games-title {
+        font-size: 1.1rem;
+    }
+    
+    .puzzle-tile {
+        font-size: 1.2rem;
+    }
+}
+
+/* for very small phones */
+@media (max-width: 360px) {
+    .avatar {
+        width: 60px;
+        height: 60px;
+    }
+    
+    .character-card span {
+        font-size: 0.7rem;
+    }
+    
+    .mission-card {
+        padding: 12px;
+    }
+    
+    .whiteboard-tools button {
+        padding: 6px 10px;
+        font-size: 0.7rem;
+    }
+}
+
+/* touch-friendly adjustments */
+button, .mood-btn, .puzzle-tile, .story-bubble, .skip-intro, .back-home {
+    touch-action: manipulation;
+}
+
+/* fix canvas touch drawing */
+canvas {
+    touch-action: none;
+}
+/* ==================== IMPROVED RESPONSIVE DESIGN ==================== */
+
+/* Tablet & Small Laptop (700px - 1024px) */
+@media (min-width: 701px) and (max-width: 1024px) {
+    .page {
+        max-width: 95%;
+        padding: 25px 20px;
+        border-radius: 50px;
+    }
+    
+    .avatar {
+        width: 180px;
+        height: 200px;
+    }
+    
+    h1 {
+        font-size: 2.2rem;
+    }
+    
+    .mission-title {
+        font-size: 1.6rem;
+    }
+    
+    .games-title {
+        font-size: 1.5rem;
+    }
+    
+    .game-containers {
+        gap: 20px;
+    }
+    
+    .game-box {
+        min-width: 260px;
+    }
+    
+    .gift-content {
+        max-width: 90%;
+        margin: 30px auto;
+    }
+}
+
+/* Large Desktop (above 1300px) */
+@media (min-width: 1301px) {
+    .page {
+        max-width: 1400px;
+    }
+    
+    .character-duo {
+        gap: 50px;
+    }
+    
+    .avatar {
+        width: 300px;
+        height: 320px;
+    }
+    
+    .game-containers {
+        gap: 40px;
+    }
+    
+    .game-box {
+        min-width: 320px;
+    }
+    
+    .gift-content {
+        max-width: 550px;
+    }
+}
+
+/* Fix for medium phones (480px - 700px) */
+@media (min-width: 481px) and (max-width: 700px) {
+    .page {
+        padding: 16px;
+        border-radius: 35px;
+    }
+    
+    .avatar {
+        width: 100px;
+        height: 100px;
+    }
+    
+    h1 {
+        font-size: 1.9rem;
+    }
+    
+    .mission-title {
+        font-size: 1.3rem;
+    }
+    
+    .mood-btn {
+        font-size: 0.9rem;
+        padding: 10px 16px;
+    }
+    
+    .game-tab {
+        padding: 8px 14px;
+        font-size: 0.75rem;
+    }
+    
+    .ttt-cell {
+        font-size: 2rem;
+    }
+    
+    .memory-card {
+        font-size: 1.5rem;
+    }
+    
+    .puzzle-tile {
+        font-size: 1.4rem;
+    }
+    
+    .balloon-container {
+        min-height: 380px;
+    }
+}
+
+/* Ensure balloon game scales properly on all screens */
+@media (max-width: 480px) {
+    .balloon-container {
+        min-height: 320px;
+    }
+    
+    .flying-balloon {
+        width: 50px !important;
+        height: 50px !important;
+    }
+    
+    .timer-text {
+        font-size: 1.5rem;
+    }
+    
+    .gift-content {
+        padding: 20px;
+        margin: 30px auto;
+    }
+    
+    .love-message-popup {
+        padding: 20px;
+        width: 90%;
+    }
+    
+    .love-message-popup h2 {
+        font-size: 1.2rem;
+    }
+    
+    .love-message-popup p {
+        font-size: 0.85rem;
+    }
+    
+    .closeGiftModal {
+        padding: 10px 20px;
+        font-size: 0.85rem;
+    }
+    
+    .bonus-gift-btn {
+        padding: 12px 20px;
+        font-size: 1rem;
+    }
+}
+
+/* Fix for landscape mode on phones */
+@media (max-width: 850px) and (orientation: landscape) {
+    .page {
+        padding: 12px;
+    }
+    
+    .character-duo {
+        gap: 15px;
+        min-height: 120px;
+    }
+    
+    .avatar {
+        width: 60px;
+        height: 60px;
+    }
+    
+    .story-bubble {
+        padding: 10px 14px;
+        margin: 10px 0;
+    }
+    
+    .mission-today {
+        padding: 12px;
+        margin: 10px 0;
+    }
+    
+    .mission-card {
+        padding: 12px;
+    }
+    
+    .games-room {
+        margin-top: 15px;
+        padding: 12px;
+    }
+    
+    .game-panel {
+        min-height: 250px;
+    }
+    
+    .balloon-container {
+        min-height: 200px;
+    }
+    
+    .gift-content {
+        margin: 20px auto;
+        padding: 15px;
+    }
+}
+
+/* Ensure images don't overflow */
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* Better touch targets for mobile */
+@media (max-width: 768px) {
+    button, 
+    .mood-btn, 
+    .game-tab, 
+    .skip-intro, 
+    .back-home,
+    .closeGiftModal,
+    .bonus-gift-btn,
+    .puzzle-tile,
+    .ttt-cell,
+    .memory-card {
+        min-height: 44px;
+    }
+    
+    .whiteboard-tools button,
+    .game-btn,
+    .reset-game {
+        min-height: 40px;
+    }
+}
+
+/* Smooth scrolling for modals */
+.gift-modal {
+    -webkit-overflow-scrolling: touch;
+}
+
+/* Ensure canvas is responsive */
+canvas {
+    max-width: 100%;
+    height: auto;
+}
+ 
+/* ==================== CALM SPACE - AFTER A FIGHT ==================== */
+.calm-space-page {
+    background: #2D2B2E;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.ultra-calm-container {
+    max-width: 500px;
+    margin: 0 auto;
+    padding: 40px 24px;
+    min-height: 80vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.ultra-calm-content {
+    text-align: center;
+}
+
+.calm-message {
+    transition: opacity 1.5s ease;
+}
+
+.calm-message p {
+    font-size: 1.3rem;
+    font-weight: 300;
+    letter-spacing: 0.3px;
+    line-height: 1.5;
+    color: #E8DFD8;
+}
+
+#calmMessage2 p {
+    font-size: 0.95rem;
+    margin-top: 20px;
+    color: #C8BFB0;
+}
+
+.calm-invitation {
+    transition: opacity 2s ease;
+    margin-top: 30px;
+    cursor: pointer;
+}
+
+.invitation-text {
+    font-size: 0.85rem;
+    color: #C8BFB0;
+    font-style: italic;
+}
+
+.calm-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: center;
+    margin-top: 25px;
+}
+
+.calm-action-btn {
+    background: rgba(232, 223, 216, 0.1);
+    border: 1px solid rgba(232, 223, 216, 0.2);
+    color: #E8DFD8;
+    font-size: 0.8rem;
+    padding: 8px 18px;
+    border-radius: 40px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-family: inherit;
+}
+
+.calm-action-btn:hover {
+    background: rgba(232, 223, 216, 0.2);
+}
+
+.calm-more-options {
+    margin-top: 25px;
+}
+
+.calm-more-toggle {
+    background: none;
+    border: none;
+    color: #8A7F75;
+    font-size: 0.7rem;
+    padding: 6px;
+    cursor: pointer;
+}
+
+.calm-extra-activities {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin-top: 15px;
+}
+
+.calm-activity {
+    background: none;
+    border: 1px solid rgba(232, 223, 216, 0.15);
+    border-radius: 50px;
+    padding: 6px 14px;
+    font-size: 0.7rem;
+    color: #C8BFB0;
+    cursor: pointer;
+}
+
+.calm-activity:hover {
+    background: rgba(232, 223, 216, 0.1);
+}
+
+.calm-note-area {
+    margin-top: 30px;
+    animation: calmFadeIn 0.5s ease;
+}
+
+#calmNoteInput {
+    width: 100%;
+    background: #3A3740;
+    border: 1px solid #5A4F55;
+    border-radius: 24px;
+    padding: 12px 16px;
+    font-size: 0.85rem;
+    font-family: inherit;
+    color: #E8DFD8;
+    resize: none;
+}
+
+#calmNoteInput:focus {
+    border-color: #B8AF9F;
+    outline: none;
+}
+
+#calmNoteInput::placeholder {
+    color: #8A7F75;
+    font-style: italic;
+}
+
+.calm-note-buttons {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    margin-top: 12px;
+}
+
+.calm-note-buttons button {
+    background: none;
+    border: none;
+    color: #C8BFB0;
+    font-size: 0.75rem;
+    padding: 6px 12px;
+    cursor: pointer;
+}
+
+.calm-received-notes {
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid #4A4550;
+}
+
+.received-notes-container {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+.received-note {
+    background: #3A3740;
+    border-radius: 24px;
+    padding: 10px 16px;
+    font-size: 0.8rem;
+    color: #D8CFC5;
+    text-align: center;
+    animation: calmFadeIn 0.4s ease;
+}
+
+.received-note small {
+    display: block;
+    font-size: 0.55rem;
+    color: #8A7F75;
+    margin-top: 5px;
+}
+
+.calm-feedback {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #4A4550;
+    color: #E8DFD8;
+    padding: 8px 20px;
+    border-radius: 50px;
+    font-size: 0.75rem;
+    z-index: 20000;
+    animation: calmFadeUp 2s ease forwards;
+    pointer-events: none;
+    white-space: nowrap;
+}
+
+@keyframes calmFadeIn {
+    0% { opacity: 0; transform: translateY(8px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes calmFadeUp {
+    0% { opacity: 0; transform: translateX(-50%) translateY(10px); }
+    20% { opacity: 1; transform: translateX(-50%) translateY(0); }
+    80% { opacity: 1; transform: translateX(-50%) translateY(0); }
+    100% { opacity: 0; transform: translateX(-50%) translateY(-10px); }
+}
+
+@media (max-width: 480px) {
+    .ultra-calm-container {
+        padding: 30px 20px;
+    }
+    .calm-message p {
+        font-size: 1rem;
+    }
+    .calm-action-btn {
+        font-size: 0.7rem;
+        padding: 6px 14px;
+    }
+    .calm-feedback {
+        white-space: normal;
+        text-align: center;
+        max-width: 80%;
+    }
+}

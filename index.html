@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>our little world</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Firebase SDK for real-time sync -->
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-database-compat.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/peerjs@1.4.7/dist/peerjs.min.js"></script>
+</head>
+<body>
+<!-- PAGE 1: INTRO -->
+<div id="introPage" class="page intro-page">
+    <h1>🌸 our little space 🌸</h1>
+    <div class="character-duo">
+        <div class="character-card">
+            <img src="noufy.png" alt="noufy" class="avatar">
+            <span style="font-weight:bold; margin-top:8px;">Noufy 🐰</span>
+        </div>
+        <div class="character-card hidden-character" id="lulyCard">
+            <img src="luly.png" alt="luly" class="avatar">
+            <span style="font-weight:bold; margin-top:8px;">Luly🧸</span>
+        </div>
+    </div>
+
+    <div class="story-bubble" id="storyBubble">
+        💬 Hello love... click me to read our story 💬
+    </div>
+    <button class="skip-intro" id="skipIntroBtn">✨ skip story & choose mood ✨</button>
+    <div id="moodButtonsContainer" style="margin-top: 20px; display: none;">
+        <hr style="margin: 20px 0; opacity:0.3;">
+        <p style="font-weight: bold; margin-bottom: 15px;">💭 How are you feeling right now?💭</p>
+        <div class="mood-grid" id="dynamicMoodGrid"></div>
+    </div>
+</div>
+
+<!-- PAGE 2: MISSION + ALL GAMES -->
+<div id="moodPage" class="page mood-page">
+    <button class="back-home" id="backHomeBtn">🏠 ← Back to intro / change mood</button>
+    <div id="moodHeader" style="font-size: 1.3rem; font-weight: bold; display: flex; align-items: center; gap: 8px;">
+        <span id="moodEmojiDisplay">💭</span> <span id="moodNameDisplay">Your mood</span>
+    </div>
+
+    <div class="mission-today">
+        <div style="font-size: 0.85rem; background:#ffede2; display:inline-block; padding:4px 16px; border-radius:30px;">⭐ today's unique mission ⭐</div>
+        <div class="mission-card" id="missionCard">
+            <div class="mission-title" id="missionTitle">Hold hands (virtually)</div>
+            <div class="mission-desc" id="missionDesc">Send a warm voice note</div>
+        </div>
+    </div>
+
+    <!-- BONUS GIFT BUTTON -->
+<div class="bonus-gift-container" id="bonusGiftContainer" style="display: none; margin: 15px 0;">
+    <button id="bonusGiftBtn" class="bonus-gift-btn">🎁 Claim Your Bonus Gift 🎁</button>
+</div>
+
+    <!-- ALL MINI GAMES SECTION -->
+    <div class="games-room">
+        <div class="games-title">🎮 play together · always synced 🎮 <span class="sync-status" id="syncStatus">🔁 connecting...</span></div>
+        
+        <!-- Game Tabs -->
+        <div class="game-tabs">
+            <button class="game-tab active" data-game="whiteboard">🎨 Draw</button>
+            <button class="game-tab" data-game="puzzle">🧩 Puzzle</button>
+            <button class="game-tab" data-game="would">💭 Would You Rather</button>
+            <button class="game-tab" data-game="ttt">❌⭕ Tic-Tac-Toe</button>
+            <button class="game-tab" data-game="memory">🃏 Memory Match</button>
+        </div>
+
+        <!-- Game Container (changes based on selected tab) -->
+        <div id="gameContainer" class="game-panel"></div>
+    </div>
+    <footer>💕 every mood unlocks a secret mission💕</footer>
+</div>
+
+
+<!-- PAGE 3: AFTER A FIGHT - Calm Space -->
+<div id="calmSpacePage" class="page calm-space-page" style="display: none;">
+    <div class="ultra-calm-container">
+        <div class="ultra-calm-content">
+            <!-- Messages that appear slowly -->
+            <div class="calm-silence">
+                <div class="calm-message" id="calmMessage1">
+                    <p>This can wait.</p>
+                </div>
+                <div class="calm-message" id="calmMessage2" style="opacity: 0;">
+                    <p>You don't have to deal with anything right now.</p>
+                </div>
+            </div>
+
+            <!-- Gentle invitation - appears after delay -->
+            <div class="calm-invitation" id="calmInvitation" style="opacity: 0;">
+                <p class="invitation-text">✦ if you want, you can do something gentle ✦</p>
+                
+                <!-- Action buttons -->
+                <div class="calm-actions" id="calmActions" style="display: none;">
+                    <button class="calm-action-btn" id="calmLeaveBtn">leave a note</button>
+                    <button class="calm-action-btn" id="calmHugBtn">send a hug</button>
+                    <button class="calm-action-btn" id="calmBreatheBtn">breathe</button>
+                    <button class="calm-action-btn" id="calmJournalBtn">write to yourself</button>
+                    <button class="calm-action-btn" id="calmCloseBtn">close</button>
+                </div>
+
+                <!-- More options -->
+                <div class="calm-more-options" id="calmMoreOptions">
+                    <button class="calm-more-toggle" id="calmMoreToggle">⋯ more things</button>
+                    <div class="calm-extra-activities" id="calmExtraActivities" style="display: none;">
+    <button class="calm-activity" data-activity="listen">🎧 listen to rain</button>
+    <button class="calm-activity" data-activity="stretch">🧘 stretch slowly</button>
+    <button class="calm-activity" data-activity="water">💧 drink water</button>
+    <button class="calm-activity" data-activity="window">🪟 look outside</button>
+</div>
+                </div>
+            </div>
+
+            <!-- Note leaving area -->
+            <div class="calm-note-area" id="calmNoteArea" style="display: none;">
+                <textarea id="calmNoteInput" placeholder="anything you want to leave here... or nothing at all..." rows="3"></textarea>
+                <div class="calm-note-buttons">
+                    <button id="calmNoteSend">✧ leave</button>
+                    <button id="calmNoteCancel">no, close</button>
+                </div>
+            </div>
+
+            <!-- Notes from partner appear here -->
+            <div class="calm-received-notes" id="calmReceivedNotes" style="display: none;">
+                <div class="received-notes-container"></div>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
